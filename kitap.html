@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Қаржы және инвестиция кітаптары</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <style>
+    /* index.html-ден алынған жалпы стильдер мен тақырып айнымалылары */
+    :root {
+      --font-primary: 'Inter', -apple-system, sans-serif;
+      --font-heading: 'Montserrat', sans-serif;
+    }
+    [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --border-color: #e2e8f0;
+      --shadow: rgba(0, 0, 0, 0.04);
+      --navbar-bg: rgba(255, 255, 255, 0.95);
+    }
+    [data-theme="dark"] {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --navbar-bg: rgba(15, 23, 42, 0.95);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: var(--font-primary); background: var(--bg-primary); color: var(--text-primary); transition: background 0.3s ease, color 0.3s ease; line-height: 1.6; }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+    .navbar { background: var(--navbar-bg) !important; backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 1rem 0; transition: all 0.3s ease; }
+    .navbar-brand { font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; color: var(--text-primary) !important; }
+    .nav-link { font-weight: 500; color: var(--text-secondary) !important; padding: 0.5rem 1rem !important; transition: color 0.3s ease; }
+    .nav-link:hover, .nav-link.active { color: var(--text-primary) !important; }
+    .theme-toggle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); background: transparent; color: var(--text-primary); cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; }
+    .theme-toggle:hover { background: var(--bg-secondary); }
+    .scroll-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; border-radius: 50%; background: var(--text-primary); color: var(--bg-primary); border: none; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px var(--shadow); transition: all 0.3s ease; z-index: 1000; }
+    .scroll-top.show { display: flex; }
+    .scroll-top:hover { transform: translateY(-3px); }
+    footer { background: var(--bg-secondary); border-top: 1px solid var(--border-color); padding: 2rem 0; margin-top: 4rem; }
+    footer a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+
+    /* kitap.html-ге арналған стильдер */
+    .page-header {
+      padding: 140px 0 40px; /* Фикстелген навигация тақтасына арналған реттеу */
+      text-align: center;
+    }
+    .page-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .page-desc {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 40px 0 60px;
+    }
+    .card {
+      /* index.html карта стиліне бейімделген */
+      background: var(--bg-primary); 
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px var(--shadow);
+      cursor: pointer;
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+    .card.open {
+      border: 2px solid var(--text-primary);
+    }
+    .card img {
+      width: 100%;
+      max-width: 150px;
+      height: 220px; /* Суреттердің өлшемін сақтау үшін биіктік қосылды */
+      border-radius: 8px;
+      margin-bottom: 15px;
+      object-fit: cover;
+    }
+    .card .title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+    .card .meta {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .info {
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      font-size: 0.95rem;
+      text-align: left;
+      width: 100%;
+      animation: fadeIn 0.4s ease-out;
+    }
+    .info a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .info a:hover {
+      text-decoration: underline;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Қаржылық Сауаттылық</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Басты бет</a></li>
+          <li class="nav-item"><a class="nav-link" href="makalalar.html">Ақпараттар</a></li>
+          <li class="nav-item"><a class="nav-link active" href="kitap.html">Кітаптар</a></li>
+          <li class="nav-item"><a class="nav-link" href="kalkulator.html">Калькулятор</a></li>
+          <li class="nav-item"><a class="nav-link" href="reg.html">Кіру</a></li>
+          <li class="nav-item ms-3">
+            <button class="theme-toggle" id="themeToggle">
+              <i class="bi bi-moon" id="themeIcon"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container page-header">
+      <h1 class="page-title" data-aos="fade-up">Қаржылық кітаптар жинағы</h1>
+      <p class="page-desc" data-aos="fade-up" data-aos-delay="100">
+        Қаржылық сауаттылығыңызды тереңдету үшін үздік кітаптар тізімі.
+      </p>
+    </section>
+
+    <section class="container">
+      <div class="card-grid">
+        
+        <article class="card" data-id="info1" tabindex="0" role="button" aria-pressed="false" data-aos="zoom-in" data-aos-delay="200">
+          <img loading="lazy" src="https://images-na.ssl-images-amazon.com/images/I/81BE7eeKzAL.jpg" alt="Бай әке, кедей әке — мұқаба">
+          <div class="title">Бай әке, кедей әке</div>
+          <div class="meta">Роберт Кийосаки</div>
+          <div class="info" id="info1" hidden>
+            Қаржылық ойлау негіздері.<br>
+            <a href="https://books.yandex.kz/books/whPbRqjd" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info2" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://api.bookmate.ru/assets/books-covers/96/3c/whPbRqjd-ipad.jpeg?image_hash=4d5b3d3981e9f2562b6f2a2baf2cd523" alt="Ойлан және байы — мұқаба">
+          <div class="title">Ойлан және байы</div>
+          <div class="meta">Наполеон Хилл</div>
+          <div class="info" id="info2" hidden>
+            Қаржылық табысқа жету стратегиялары.<br>
+            <a href="https://books.yandex.kz/books/T0ZmMRRJ" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info3" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://api.bookmate.ru/assets/books-covers/6b/99/T0ZmMRRJ-ipad.png?image_hash=383dc8d390dbeb2d81f4a476a3a3bf2f" alt="Вавилонның ең бай адамы — мұқаба">
+          <div class="title">Вавилонның ең бай адамы</div>
+          <div class="meta">Джордж Клейсон</div>
+          <div class="info" id="info3" hidden>
+            Ақша жинау және басқару қағидалары.<br>
+            <a href="https://books.yandex.kz/books/b15DUkkg" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info4" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://api.bookmate.ru/assets/books-covers/de/3c/b15DUkkg-ipad.jpeg?image_hash=45e8520f7b66af44bebb8de1b9433691" alt="Қаржылық еркіндікке жету жолы — мұқаба">
+          <div class="title">Қаржылық еркіндікке жету жолы</div>
+          <div class="meta">Бодо Шефер</div>
+          <div class="info" id="info4" hidden>
+            Қаржылық тәуелсіздікке жетудің нақты 7 қадамы.<br>
+            <a href="https://books.yandex.kz/books/kqc1V_CG" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info5" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://api.bookmate.ru/assets/books-covers/e1/3e/BEOT3HSm-ipad.png?image_hash=2010e9e2d9610279fc156f26e316e951" alt="Қаржы қағидалары — мұқаба">
+          <div class="title">Қаржы қағидалары</div>
+          <div class="meta">—</div>
+          <div class="info" id="info5" hidden>
+            Практикалық нұсқаулық: қарыздан құтылу, табыс табу және ақшаны көбейтудің тиімді жолдары.<br>
+            <a href="https://books.yandex.kz/books/BEOT3HSm" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info6" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://flibusta.su/b/img/big/216.jpg" alt="Ақылды инвестор — мұқаба">
+          <div class="title">Ақылды инвестор</div>
+          <div class="meta">Бенжамин Грэм</div>
+          <div class="info" id="info6" hidden>
+            Инвестиция саласының классигі, акцияларды талдауға негізделген тәсіл.<br>
+            <a href="https://books.yandex.kz/books/rqPq2fXL" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info7" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://api.bookmate.ru/assets/books-covers/19/53/ublQOn23-ipad.jpeg?image_hash=7acd19911282389b57a66e7e65592cad" alt="Ақшаның психологиясы — мұқаба">
+          <div class="title">Ақшаның психологиясы</div>
+          <div class="meta">Морган Хаузел</div>
+          <div class="info" id="info7" hidden>
+            Ақша — математика емес, мінез. Қаржылық шешімдер психологияға байланысты.<br>
+            <a href="https://books.yandex.kz/books/ublQOn23" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info8" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://optim.tildacdn.com/tild6330-6261-4532-a338-633132613331/-/format/webp/noroot.jpeg.webp" alt="Қаржылық еркіндік жолы (Рэмси) — мұқаба">
+          <div class="title">Қаржылық еркіндік жолы</div>
+          <div class="meta">Дэйв Рэмси</div>
+          <div class="info" id="info8" hidden>
+            Қарыздан шығу және бюджет құрудың нақты жоспары.<br>
+            <a href="https://books.yandex.kz/books/kHEo4tdt" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info9" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/t/s/tsveyg_dzh_mozg_i_dengi_kak_na.png" alt="Ми мен ақша — мұқаба">
+          <div class="title">Ми мен ақша</div>
+          <div class="meta">Джейсон Цвейг</div>
+          <div class="info" id="info9" hidden>
+            Ми мен ақшаның байланысын түсіндіреді — саналы шешім үшін пайдалы.<br>
+            <a href="https://books.yandex.kz/books/N0xWbmWN" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info10" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://simg.marwin.kz/media/catalog/product/c/o/danko_u_d_stenli_t_dj_moy_sosed_millioner_pochemu_rabotayut_odni_a_bogateyut_drugie_sekrety.jpg" alt="Менің көршім — миллионер — мұқаба">
+          <div class="title">Менің көршім — миллионер</div>
+          <div class="meta">—</div>
+          <div class="info" id="info10" hidden>
+            Бай болу — тәртіп, үнемшілдік және ұзақ мерзімді көзқарас.<br>
+            <a href="https://books.yandex.kz/books/eB0pCwQ9" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+        
+        <article class="card" data-id="info11" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://api.bookmate.ru/assets/books-covers/68/be/vbd8mhvN-ipad.jpeg?image_hash=a2e7398cf4594c87825766bff5b19a48" alt="Ақша. Ойын шебері — мұқаба">
+          <div class="title">Ақша. Ойын шебері</div>
+          <div class="meta">Тони Роббинс</div>
+          <div class="info" id="info11" hidden>
+            Инвестиция әлеміндегі үздік мамандармен сұхбаттарға негізделген кітап.<br>
+            <a href="https://books.yandex.kz/books/vbd8mhvN" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+        
+        <article class="card" data-id="info12" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://s.f.kz/prod/2559/2558648_1000.jpg" alt="Уолл-стритті жеңу — мұқаба">
+          <div class="title">Уолл-стритті жеңу</div>
+          <div class="meta">Питер Линч</div>
+          <div class="info" id="info12" hidden>
+            Жеке инвесторларға арналған практикалық нұсқаулық.<br>
+            <a href="https://books.yandex.kz/books/MmcoPTe5" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info13" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/1/_/1_402_7.jpg" alt="Принциптер — мұқаба">
+          <div class="title">Принциптер</div>
+          <div class="meta">Рэй Далио</div>
+          <div class="info" id="info13" hidden>
+            Табыс пен бизнеске қатысты шешім қабылдау қағидалары.<br>
+            <a href="https://books.yandex.kz/books/xVG4Jw2J" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info14" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://resources.cdn-kaspi.kz/img/m/p/h6b/ha9/84873640214558.jpg?format=gallery-large" alt="Байлық ережелері — мұқаба">
+          <div class="title">Байлық ережелері</div>
+          <div class="meta">Ричард Темплар</div>
+          <div class="info" id="info14" hidden>
+            Ақшамен сауатты қарым-қатынас туралы 100 қағида.<br>
+            <a href="https://books.yandex.kz/books/T0p9J_DG" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info15" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://api.bookmate.ru/assets/books-covers/22/a9/A00hxVIL-ipad.jpeg?image_hash=d1be9d1bfecd830d92946893ddcbd158" alt="Табыс пен шығын туралы — мұқаба">
+          <div class="title">Табыс пен шығын туралы сөйлесейік</div>
+          <div class="meta">Карл Ричардз</div>
+          <div class="info" id="info15" hidden>
+            Қарапайым, бірақ терең кітап: табыс пен шығын теңгерімі туралы.<br>
+            <a href="https://books.yandex.kz/books/A00hxVIL" target="_blank" rel="noopener">📖 Оқу</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="info16" tabindex="0" role="button" aria-pressed="false">
+          <img loading="lazy" src="https://api.bookmate.ru/assets/books-covers/c2/f5/MmcoPTe5-ipad.jpeg?image_hash=8f4c72b84ac039b5b26a4bcd68a6f97b" alt="Жылжымайтын мүлікке инвестициялар — мұқаба">
+          <div class="title">Жылжымайтын мүлікке инвестициялар А-дан Я-ға дейін</div>
+          <div class="meta">Андрей Нальгин</div>
+          <div class="info" id="info16" hidden>
+            Инвестицияның «үш кита» қағидалары және пәтерді инвестицияға айналдыру стратегиялары.<br>
+            <a href="https://books.yandex.kz/books/w4rNCACn" target="_blank" rel="noopener">📖 Оқу</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container text-center">
+      <p class="mb-2">
+        <a href="author.html">Автор туралы</a>
+      </p>
+      <p class="text-secondary mb-0">
+        Байланыс: <a href="mailto:sovetbekrahman5@gmail.com">sovetbekrahman5@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // AOS инициализациясы
+    AOS.init({
+      duration: 600,
+      once: true,
+      offset: 50
+    });
+
+    // Theme Toggle (index.html-ден)
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    updateIcon(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const newTheme = current === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateIcon(newTheme);
+    });
+
+    function updateIcon(theme) {
+      themeIcon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+    }
+
+    // Scroll to Top (index.html-ден)
+    const scrollBtn = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollBtn.classList.add('show');
+      } else {
+        scrollBtn.classList.remove('show');
+      }
+    });
+
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // kitap.html-ге арналған ерекше скрипт (картаның мәліметтерін ашу)
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const infoId = card.getAttribute('data-id');
+        const infoBox = document.getElementById(infoId);
+
+        // Басқа ашық мәліметтерді жабу
+        document.querySelectorAll('.info').forEach(i => {
+          if (i !== infoBox && !i.hidden) {
+            i.hidden = true;
+            i.closest('.card').classList.remove('open');
+          }
+        });
+
+        // Ағымдағы мәліметтерді ауыстыру
+        if (infoBox.hidden) {
+          infoBox.hidden = false;
+          card.classList.add('open');
+        } else {
+          infoBox.hidden = true;
+          card.classList.remove('open');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

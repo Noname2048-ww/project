@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автор туралы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+       body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #1E293B;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    animation: softFadeIn 0.6s ease-out;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    animation: scaleIn 0.5s ease-out;
+    transition: all 0.3s ease;
+}
+
+.container:hover {
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: "Montserrat", sans-serif;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1E3A8A;
+    letter-spacing: -0.5px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 600;
+    font-family: "Montserrat", sans-serif;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #1E40AF;
+    animation: fadeInUp 0.7s ease-out;
+}
+
+p, li {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #334155;
+}
+
+p {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+ul {
+    padding-left: 20px;
+    animation: fadeInUp 0.9s ease-out;
+}
+
+.highlight {
+    color: #1E3A8A;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.highlight:hover {
+    color: #3B82F6;
+}
+
+.accent {
+    color: #3B82F6;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.accent:hover {
+    color: #1E3A8A;
+}
+
+.emphasis {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.contact a {
+    color: #1D4ED8;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.contact a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #1D4ED8;
+    transition: width 0.3s ease;
+}
+
+.contact a:hover::after {
+    width: 100%;
+}
+
+.contact a:hover {
+    color: #3B82F6;
+}
+
+.btn-back {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 12px 0;
+    margin-top: 25px;
+    background-color: #1E3A8A;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    animation: fadeInUp 1s ease-out;
+}
+
+.btn-back:hover {
+    background-color: #3B82F6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+}
+
+.btn-back:active {
+    transform: translateY(0);
+}
+
+section {
+    animation: fadeInUp 0.9s ease-out;
+}
+
+/* ------------------------
+   АНИМАЦИЯЛАР
+------------------------- */
+
+/* Бет ашылғанда жұмсақ пайда болу */
+@keyframes softFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Контейнер пайда болады */
+@keyframes scaleIn {
+    from { 
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Элементтер біртіндеп пайда болады */
+@keyframes fadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* ------------------------
+   Responsive Design
+------------------------- */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+        padding: 20px;
+        animation-duration: 0.3s;
+    }
+    
+    h1 {
+        font-size: 24px;
+        animation-duration: 0.4s;
+    }
+    
+    h2 {
+        font-size: 16px;
+        animation-duration: 0.5s;
+    }
+    
+    p, ul, section {
+        animation-duration: 0.5s;
+    }
+    
+    .btn-back {
+        animation-duration: 0.6s;
+    }
+}
+
+/* Accessibility: Анимацияны өшіргендерге */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align: center; color: #64748b; font-size: 16px; margin-bottom: 10px; font-weight: 500;">Автор туралы</h2>
+        <h1>Советбек Рахман</h1>
+        <p>Сәлем! Мен — <span class="highlight">КазҰТЗУ-дың 1 курс студенті</span> және осы жобаның авторым. Бұл жоба <span class="accent">жеке қаржыны басқару</span>, <span class="accent">инвестициялар</span> және <span class="accent">қаржылық сауаттылық</span> туралы пайдалы ақпаратпен бөлісуге арналған.</p>
+        
+        <h2>Жоба туралы</h2>
+        <p>Менің мақсатым — адамдарға <span class="highlight">өз қаржыларын дұрыс басқаруға</span> және <span class="highlight">қаржылық сауатты шешімдер қабылдауға</span> көмектесу. Жоба біртіндеп дамып келеді, мен мазмұнын <span class="accent">қарапайым</span>, <span class="accent">қызықты</span> және <span class="accent">қолжетімді</span> етуге тырысамын.</p>
+        
+        <h2>Дағдылар</h2>
+        <p>Менде <span class="highlight">HTML</span> және <span class="highlight">CSS</span> бойынша негізгі білімдер бар, цифрлық сервистерді түсінемін және <span class="accent">аналитика</span> мен <span class="accent">жеке қаржыларға</span> қызығушылық танытамын.</p>
+        
+        <section>
+            <h2>Мен білетін тілдер:</h2>
+            <ul>
+                <li><span class="highlight">Қазақ тілі</span> — ана тілі</li>
+                <li><span class="highlight">Орыс тілі</span> — B1 (орта деңгей)</li>
+                <li><span class="highlight">Ағылшын тілі</span> — A1 (бастапқы деңгей)</li>
+            </ul>
+        </section>
+        
+        <h2>Байланыс</h2>
+        <p class="contact">Маған жазғыңыз келсе: <a href="mailto:sovetbekrahman5@gmail.com">sovetbekrahman5@gmail.com</a></p>
+
+        <a href="index.html" class="btn-back">Басты бетке қайту</a>
+    </div>
+</body>
+</html>

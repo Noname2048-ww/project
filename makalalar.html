@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пайдалы Ақпараттар - Қаржылық Сауаттылық</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* ... (Сіздің толық CSS стильдеріңіз осы жерде қалады) ... */
+        :root {
+            --font-primary: 'Inter', -apple-system, sans-serif;
+            --font-heading: 'Montserrat', sans-serif;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.04);
+            --navbar-bg: rgba(255, 255, 255, 0.95);
+            --accent: #0f172a;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --navbar-bg: rgba(15, 23, 42, 0.95);
+            --accent: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--navbar-bg) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--text-primary) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-secondary) !important;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary) !important;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 140px 0 80px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero-image svg {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Section */
+        section {
+            padding: 60px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        /* Card */
+        .card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        .card h2, .card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card ul, .card ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* TOC - Table of Contents */
+        .toc-card {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--accent);
+        }
+
+        .toc-card ul {
+            list-style: none;
+            margin-left: 0;
+            padding-left: 0;
+        }
+
+        .toc-card li {
+            margin-bottom: 0.75rem;
+        }
+
+        .toc-card a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+
+        .toc-card a:hover {
+            background: var(--bg-primary);
+            padding-left: 1rem;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box strong {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-size: 1.0625rem;
+        }
+
+        .example-box {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--text-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px var(--shadow);
+            margin: 2rem 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Floating Buttons */
+        .scroll-top,
+        .back-to-toc {
+            position: fixed;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border: none;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-top {
+            bottom: 30px;
+        }
+
+        .back-to-toc {
+            bottom: 90px;
+        }
+
+        .scroll-top.show,
+        .back-to-toc.show {
+            display: flex;
+        }
+
+        .scroll-top:hover,
+        .back-to-toc:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 992px) {
+            .hero-section .row {
+                flex-direction: column-reverse;
+            }
+
+            .hero-section {
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-image {
+                margin-bottom: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0 60px;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                Қаржылық Сауаттылық
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Басты бет</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="makalalar.html">Ақпараттар</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kitap.html">Кітаптар</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kalkulator.html">Калькулятор</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reg.html">Кіру</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="bi bi-moon" id="themeIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1 class="hero-title">Қаржылық сауаттылық</h1>
+                    <p class="hero-subtitle">
+                        Негіздері, функциялар және дамыту жолдары туралы толық ақпарат
+                    </p>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-image">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="card toc-card" id="toc" data-aos="fade-up">
+            <h2>Мазмұн</h2>
+            <ul>
+              <li><a href="#why-needed">➤ Қаржылық сауаттылық не үшін қажет?</a></li>
+              <li><a href="#basics">➤ Қаржылық сауаттылық негіздері</a></li>
+              <li><a href="#budgeting">➤ Бюджетті жоспарлау</a></li>
+              <li><a href="#income-sources">➤ Қосымша табыс көздері</a></li>
+              <li><a href="#levels">➤ Қаржылық сауаттылықтың деңгейлері</a></li>
+              <li><a href="#how-to-learn">➤ Қалай меңгеруге болады?</a></li>
+              <li><a href="#mistakes">➤ Жиі жасалатын қателіктер</a></li>
+            </ul>
+        </div>
+
+        <div data-aos="fade-up">
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/3AjkUtLPkcI" allowfullscreen></iframe>
+            </div>
+        </div>
+        
+        <section id="why-needed" data-aos="fade-up">
+          <div class="card">
+            <h2>Қаржылық сауаттылық не үшін қажет?</h2>
+            <p>
+              Байлық – таңдаулы адамдар үшін. Молшылықта өмір сүру үшін күш-жігеріңді аямай еңбектену керек. 
+              Өз қаржыңызды басқару принциптерін ұстану арқылы сіз табысыңызға сәйкес өмір сүруді және өзіңіздің әл-ауқатыңызды жоспарлы түрде арттырып отыруды үйренетін боласыз.
+            </p>
+            <div class="highlight-box">
+              <strong>Қаржылық тұрғыдан сауатты адам мынаны біледі:</strong>
+              <ul>
+                <li>Өзіне және жақындарына күтпеген жағдайларға арнап қаржылай қорғауды қамтамасыз ету</li>
+                <li>Тұрақты жұмыс болмағанның өзінде әдеттегі тіршілік деңгейін сақтап отыру</li>
+                <li>Ақшаны жинақтап және арттырып отыру</li>
+                <li>Қосымша табыс көздерін тауып отыру</li>
+                <li>Алаяқтық қаржылық сұлбаларды тану</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="basics" data-aos="fade-up">
+          <div class="card">
+            <h2>Қаржылық сауаттылық негіздері</h2>
+            <p>
+              Қаржыны сауатты басқару дегеніміз - шығындар кіріс аспайды, ал бос қаражаттың барлығы "жұмыс істейді", яғни пайда әкеліп отырады.
+            </p>
+            
+            <h3>Қаржылық есепті жүргізу</h3>
+            <p>
+              Түскен ақша мен жұмсалған ақшаның есебін жүргізіп отыру – қаржылай сауатты адамның пайдалы әдеті.
+            </p>
+            
+            <div class="highlight-box">
+              <strong>Барлық шығындарды бағыт бойынша жіктеу:</strong>
+              <ul>
+                <li><strong>1-топ</strong> – ағымдағы шығындар: күнделікті қажет азық-түлік</li>
+                <li><strong>2-топ</strong> – міндетті төлемдер: несиелер, коммуналдық қызметтер</li>
+                <li><strong>3-топ</strong> – ойын-сауықтар: кино, бар, той-думандар</li>
+                <li><strong>4-топ</strong> – ірі мөлшерде сауда жасау</li>
+                <li><strong>5-топ</strong> – автокөлікке қатысты шығындар</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        
+        <section id="budgeting" data-aos="fade-up">
+          <div class="card">
+            <h2>Бюджетті жоспарлау</h2>
+            <p>
+              Бюджетті жоспарлау белгілі бір мақсатқа жету үшін қажет болады.
+            </p>
+            
+            <div class="highlight-box">
+              <strong>50/30/20 қағидасы:</strong>
+              <ul>
+                <li><strong>50% – міндетті шығындар:</strong> тұрғын үй, коммуналдық қызметтер, азық-түлік</li>
+                <li><strong>30% – еркін шығындар:</strong> хобби, ойын-сауық, демалыс</li>
+                <li><strong>20% – жинақ және инвестиция:</strong> төтенше жағдай қоры, депозиттер</li>
+              </ul>
+            </div>
+            
+            <div class="example-box">
+              <strong>Мысал:</strong> 500,000 теңге кірісі бар адам 800,000 теңгеге демалысқа баруды жоспарлап отыр.
+              <br><br>
+              <strong>50/30/20 қағидасы бойынша:</strong>
+              <ul>
+                <li>Міндетті шығындар (50%): 250,000 теңге</li>
+                <li>Еркін шығындар (30%): 150,000 теңге</li>
+                <li>Жинақ (20%): 100,000 теңге</li>
+              </ul>
+              <strong>Қорытынды:</strong> Айына 100,000 теңге жинақтап, 8 айда демалысқа бара алады.
+            </div>
+          </div>
+        </section>
+
+        <section id="income-sources" data-aos="fade-up">
+          <div class="card">
+            <h2>Қосымша табыс көздері</h2>
+            <p>
+              Қаржылай сауатты адам табыстың жалғыз көзіне сүйеніп отырмайды.
+            </p>
+            <ul>
+              <li>Қосымша жұмыс, фриланс</li>
+              <li>Жылжымайтын мүлікті жалға беру</li>
+              <li>Әуесқойлықты табыс көзіне айналдыру</li>
+              <li>Банкілік салымдар, инвестициялар</li>
+              <li>Меншікті бизнес</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="levels" data-aos="fade-up">
+          <div class="card">
+            <h2>Қаржылық сауаттылықтың деңгейлері</h2>
+            <ul>
+              <li><strong>0-деңгей:</strong> Жеке қаржыны басқару туралы білімінің мүлде болмауы</li>
+              <li><strong>1-деңгей:</strong> Бастапқы білімі. Кіріс пен шығыс шамамен бірдей</li>
+              <li><strong>2-деңгей:</strong> Анықтамаларды білу және инвестициялау құралдарын қолдану</li>
+              <li><strong>3-деңгей:</strong> Қаржы саласындағы терең білімі. Жұмыс істемеу мүмкіндігі</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="how-to-learn" data-aos="fade-up">
+          <div class="card">
+            <h2>Қаржылық сауаттылықты қалай меңгеруге болады?</h2>
+            
+            <h3>0 деңгейінен 1 деңгейіне</h3>
+            <ul>
+              <li>Теорияны зерттеуге көбірек зейін қою</li>
+              <li>Шынымен қажет сатып алуларды міндетті емес сатып алулардан ажырату</li>
+              <li>Ақшаны не нәрсеге жұмсалып отырғанын қадағалап отыру</li>
+            </ul>
+
+            <h3>1 деңгейінен 2 деңгейіне</h3>
+            <ul>
+              <li>Инвестициялық аспаптарды меңгеру</li>
+              <li>Банкілік, сақтандыру қызметтерін зерттеу</li>
+              <li>Қаржылай тәуекелдерге дайын болу</li>
+            </ul>
+
+            <h3>2 деңгейінен 3 деңгейіне</h3>
+            <ul>
+              <li>Жанама табыс табудың тиімді көздерін табу</li>
+              <li>Ірі ақшалай резерв құру</li>
+              <li>Сауатты инвестициялық стратегия таңдау</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="mistakes" data-aos="fade-up">
+          <div class="card">
+            <h2>Жиі жасалатын қателіктер</h2>
+            <div class="highlight-box">
+              <strong>Бұл қателерді жібермеңіз:</strong>
+              <ul>
+                <li><strong>Кіріс пен шығыстың есебін жүргізбеу</strong></li>
+                <li><strong>Қаржылық мақсаттарды отбасында талқыламау</strong></li>
+                <li><strong>Бір ғана категория шеңберінде ой толғау</strong></li>
+                <li><strong>Ақша жинақтамау</strong></li>
+                <li><strong>Тиімсіз үнем</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container text-center">
+          <p class="mb-2">
+            <a href="author.html">Автор туралы</a>
+          </p>
+          <p class="text-secondary mb-0">
+            Байланыс: <a href="mailto:sovetbekrahman5@gmail.com">sovetbekrahman5@gmail.com</a>
+          </p>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+    <button class="back-to-toc" id="backToToc">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ 
+        duration: 800, // Анимацияның ұзақтығы
+        once: true // Анимация тек бір рет орындалады
+      });
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const docHtml = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        const backToTocBtn = document.getElementById('backToToc');
+        const progressBar = document.getElementById('progressBar');
+        const tocElement = document.getElementById('toc'); // Мазмұн элементі
+
+        // 1. Түс режимін (Dark/Light Mode) басқару
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        docHtml.setAttribute('data-theme', currentTheme);
+        themeIcon.className = currentTheme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+
+        themeToggle.addEventListener('click', () => {
+          const newTheme = docHtml.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          docHtml.setAttribute('data-theme', newTheme);
+          localStorage.setItem('theme', newTheme);
+          themeIcon.className = newTheme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+        });
+
+        // 2. Жоғарыға айналдыру және Мазмұнға қайту батырмалары
+        window.addEventListener('scroll', () => {
+          // Жоғарыға айналдыру батырмасы
+          if (window.scrollY > 300) {
+            scrollTopBtn.classList.add('show');
+          } else {
+            scrollTopBtn.classList.remove('show');
+          }
+
+          // Мазмұнға қайту батырмасы (TOC)
+          if (tocElement && window.scrollY > tocElement.offsetTop + tocElement.offsetHeight + 100) {
+            backToTocBtn.classList.add('show');
+          } else {
+            backToTocBtn.classList.remove('show');
+          }
+          
+          // Прогресс жолағын жаңарту
+          const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const scrolled = (winScroll / height) * 100;
+          if (progressBar) {
+            progressBar.style.width = scrolled + '%';
+          }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        if (backToTocBtn) {
+          backToTocBtn.addEventListener('click', () => {
+            if (tocElement) {
+              window.scrollTo({ top: tocElement.offsetTop - 100, behavior: 'smooth' });
+            } else {
+              // Егер TOC болмаса, жоғарыға айналдырады
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+      });
+    </script>
+
+</body>
+</html>

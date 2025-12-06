@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қаржылық Сауаттылық — Кіру / Тіркелу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  animation: softFadeIn 0.6s ease-out;
+}
+
+h1 {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: -0.5px;
+}
+
+/* ------------------------
+   Негізгі контейнер
+------------------------- */
+.w-full.max-w-md {
+  animation: scaleIn 0.5s ease-out;
+}
+
+/* ------------------------
+   Tab батырмалары
+------------------------- */
+.flex.mb-6 button {
+  transition: all 0.2s ease;
+}
+
+/* ------------------------
+   Input полдары
+------------------------- */
+input {
+  transition: all 0.2s ease;
+}
+
+input:focus {
+  transform: translateY(-1px);
+}
+
+/* ------------------------
+   Submit батырмалары
+------------------------- */
+button[type="submit"] {
+  transition: all 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3) !important;
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* ------------------------
+   Google батырмасы
+------------------------- */
+.space-y-3 button {
+  transition: all 0.2s ease;
+}
+
+.space-y-3 button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------
+   Сілтемелер
+------------------------- */
+a, button[type="button"] {
+  transition: all 0.2s ease;
+}
+
+/* ------------------------
+   Footer сілтемелері
+------------------------- */
+#footerLink {
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+#footerLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: rgb(37, 99, 235);
+  transition: width 0.3s ease;
+}
+
+#footerLink:hover::after {
+  width: 100%;
+}
+
+/* ------------------------
+   Артқа батырмасы
+------------------------- */
+button[onclick="history.back()"] {
+  transition: all 0.2s ease;
+}
+
+button[onclick="history.back()"]:hover {
+  transform: translateX(-3px);
+}
+
+/* ------------------------
+   Формалар ауысуы
+------------------------- */
+#loginForm, #registerForm {
+  animation: fadeIn 0.3s ease-out;
+}
+
+#loginForm.hidden, #registerForm.hidden {
+  display: none;
+}
+
+/* ------------------------
+   АНИМАЦИЯЛАР
+------------------------- */
+
+/* Бет ашылғанда жұмсақ пайда болу */
+@keyframes softFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Контейнер пайда болады */
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Форма пайда болады */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ------------------------
+   Responsive
+------------------------- */
+@media (max-width: 600px) {
+  .w-full.max-w-md {
+    animation-duration: 0.3s;
+  }
+  
+  #loginForm, #registerForm {
+    animation-duration: 0.2s;
+  }
+}
+
+/* Accessibility: Анимацияны өшіргендерге */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 transition-all duration-300 hover:shadow-3xl">
+    <!-- Тақырып -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">Қаржылық Сауаттылық</h1>
+      <p class="text-gray-600">Қаржылық тұрақтылыққа апарар жол</p>
+    </div>
+
+    <!-- Кіру / Тіркелу батырмалары -->
+    <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+      <button id="loginTab" class="flex-1 py-2 px-4 rounded-md font-medium bg-white text-blue-700 shadow-sm transition">Кіру</button>
+      <button id="registerTab" class="flex-1 py-2 px-4 rounded-md font-medium text-gray-600 hover:text-gray-800 transition">Тіркелу</button>
+    </div>
+
+    <!-- Кіру формасы -->
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+        <input type="email" placeholder="example@mail.com" required 
+               class="w-full pl-4 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none transition">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Құпия сөз</label>
+        <input type="password" placeholder="••••••••" required 
+               class="w-full pl-4 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none transition">
+      </div>
+
+      <div class="text-right">
+        <button type="button" class="text-sm text-blue-600 hover:text-blue-800 font-medium">Құпия сөзді ұмыттыңыз ба?</button>
+      </div>
+
+      <button type="submit"
+        class="w-full text-white font-semibold py-3 rounded-lg transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+        style="background-color: rgb(30, 58, 138);">
+        Кіру
+      </button>
+    </form>
+
+    <!-- Тіркелу формасы -->
+    <form id="registerForm" class="space-y-4 hidden">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Атыңыз</label>
+        <input type="text" placeholder="Атыңызды енгізіңіз" required 
+               class="w-full pl-4 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none transition">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+        <input type="email" placeholder="example@mail.com" required 
+               class="w-full pl-4 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none transition">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Құпия сөз</label>
+        <input type="password" placeholder="••••••••" required 
+               class="w-full pl-4 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none transition">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Құпия сөзді растаңыз</label>
+        <input type="password" placeholder="••••••••" required 
+               class="w-full pl-4 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none transition">
+      </div>
+
+      <button type="submit"
+        class="w-full text-white font-semibold py-3 rounded-lg transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+        style="background-color: rgb(30, 58, 138);">
+        Тіркелу
+      </button>
+    </form>
+
+    <!-- Немесе -->
+    <div class="relative my-6">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-gray-300"></div>
+      </div>
+      <div class="relative flex justify-center text-sm">
+        <span class="px-4 bg-white text-gray-500">немесе</span>
+      </div>
+    </div>
+
+    <!-- Google батырмасы -->
+    <div class="space-y-3">
+      <button class="w-full flex items-center justify-center gap-3 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition font-medium text-gray-700">
+        Google арқылы кіру
+      </button>
+    </div>
+
+    <!-- Төменгі мәтін -->
+    <p class="text-center text-sm text-gray-600 mt-6">
+      <span id="footerText">Есептік жазбаңыз жоқ па?</span>
+      <button id="footerLink" class="text-blue-600 hover:text-blue-800 font-medium">Тіркелу</button>
+    </p>
+
+    <!-- Артқа батырмасы -->
+    <div class="mt-6 flex justify-center">
+      <button onclick="history.back()" 
+              class="text-sm text-gray-600 hover:text-gray-900 font-medium flex items-center gap-1 transition">
+        ← Артқа
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const footerText = document.getElementById('footerText');
+    const footerLink = document.getElementById('footerLink');
+
+    function switchToLogin() {
+      loginForm.classList.remove('hidden');
+      registerForm.classList.add('hidden');
+      loginTab.classList.add('bg-white', 'text-blue-700', 'shadow-sm');
+      registerTab.classList.remove('bg-white', 'text-blue-700', 'shadow-sm');
+      registerTab.classList.add('text-gray-600');
+      footerText.textContent = 'Есептік жазбаңыз жоқ па?';
+      footerLink.textContent = 'Тіркелу';
+    }
+
+    function switchToRegister() {
+      loginForm.classList.add('hidden');
+      registerForm.classList.remove('hidden');
+      registerTab.classList.add('bg-white', 'text-blue-700', 'shadow-sm');
+      loginTab.classList.remove('bg-white', 'text-blue-700', 'shadow-sm');
+      loginTab.classList.add('text-gray-600');
+      footerText.textContent = 'Есептік жазбаңыз бар ма?';
+      footerLink.textContent = 'Кіру';
+    }
+
+    loginTab.addEventListener('click', switchToLogin);
+    registerTab.addEventListener('click', switchToRegister);
+    footerLink.addEventListener('click', () => {
+      if (registerForm.classList.contains('hidden')) {
+        switchToRegister();
+      } else {
+        switchToLogin();
+      }
+    });
+  </script>
+
+</body>
+</html>

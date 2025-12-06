@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Қаржылық Сауаттылық</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <style>
+    :root {
+      --font-primary: 'Inter', -apple-system, sans-serif;
+      --font-heading: 'Montserrat', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --border-color: #e2e8f0;
+      --shadow: rgba(0, 0, 0, 0.04);
+      --navbar-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --navbar-bg: rgba(15, 23, 42, 0.95);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background 0.3s ease, color 0.3s ease;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--navbar-bg) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text-primary) !important;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: var(--text-secondary) !important;
+      padding: 0.5rem 1rem !important;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary) !important;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 140px 0 80px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .hero-image svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      border: none;
+      color: var(--bg-primary);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--text-secondary);
+      color: var(--bg-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Section */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      height: 100%;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card-text {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Carousel */
+    .carousel-item {
+      padding: 3rem 0;
+    }
+
+    .carousel-card {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 1;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+      background: var(--text-primary);
+    }
+
+    .carousel-control-prev:hover .carousel-control-prev-icon,
+    .carousel-control-next:hover .carousel-control-next-icon {
+      filter: brightness(0) invert(1);
+    }
+
+    .carousel-control-prev {
+      left: -80px;
+    }
+
+    .carousel-control-next {
+      right: -80px;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      filter: brightness(0);
+      width: 20px;
+      height: 20px;
+    }
+
+    [data-theme="dark"] .carousel-control-prev-icon,
+    [data-theme="dark"] .carousel-control-next-icon {
+      filter: brightness(0) invert(1);
+    }
+
+    .carousel-indicators {
+      bottom: -40px;
+    }
+
+    .carousel-indicators [data-bs-target] {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-color);
+      border: none;
+      margin: 0 6px;
+      opacity: 0.5;
+    }
+
+    .carousel-indicators .active {
+      background: var(--text-primary);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      margin-top: 4rem;
+    }
+
+    footer a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .scroll-top.show {
+      display: flex;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 992px) {
+      .hero-section .row {
+        flex-direction: column-reverse;
+      }
+
+      .hero-section {
+        text-align: center;
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-image {
+        margin-bottom: 3rem;
+      }
+
+      .carousel-control-prev {
+        left: 10px;
+      }
+
+      .carousel-control-next {
+        right: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 100px 0 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        Қаржылық Сауаттылық
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Басты бет</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="makalalar.html">Ақпараттар</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="kitap.html">Кітаптар</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="kalkulator.html">Калькулятор</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="reg.html">Кіру</a>
+          </li>
+          <li class="nav-item ms-3">
+            <button class="theme-toggle" id="themeToggle">
+              <i class="bi bi-moon" id="themeIcon"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h1 class="hero-title">Қаржылық болашағыңызды басқарыңыз</h1>
+          <p class="hero-subtitle">
+            Өз қаржыңызды басқару, жинақ жасау және болашаққа инвестициялау туралы білім алыңыз
+          </p>
+          <a href="makalalar.html" class="btn btn-primary">
+            Бастау
+          </a>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="hero-image">
+            <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background -->
+              <rect width="500" height="400" fill="none"/>
+              
+              <!-- Laptop -->
+              <g id="laptop">
+                <!-- Screen -->
+                <rect x="100" y="80" width="300" height="200" rx="8" fill="var(--text-primary)" opacity="0.9"/>
+                <rect x="110" y="90" width="280" height="170" rx="4" fill="var(--bg-primary)"/>
+                
+                <!-- Screen Content - Chart -->
+                <polyline points="130,220 160,180 190,200 220,160 250,190 280,140 310,170 340,130" 
+                         fill="none" stroke="var(--text-primary)" stroke-width="3" opacity="0.6"/>
+                <circle cx="130" cy="220" r="4" fill="var(--text-primary)" opacity="0.6"/>
+                <circle cx="160" cy="180" r="4" fill="var(--text-primary)" opacity="0.6"/>
+                <circle cx="190" cy="200" r="4" fill="var(--text-primary)" opacity="0.6"/>
+                <circle cx="220" cy="160" r="4" fill="var(--text-primary)" opacity="0.6"/>
+                <circle cx="250" cy="190" r="4" fill="var(--text-primary)" opacity="0.6"/>
+                <circle cx="280" cy="140" r="4" fill="var(--text-primary)" opacity="0.6"/>
+                <circle cx="310" cy="170" r="4" fill="var(--text-primary)" opacity="0.6"/>
+                <circle cx="340" cy="130" r="4" fill="var(--text-primary)" opacity="0.6"/>
+                
+                <!-- Keyboard -->
+                <rect x="80" y="280" width="340" height="20" rx="4" fill="var(--text-primary)" opacity="0.8"/>
+                <path d="M 80 300 L 100 320 L 400 320 L 420 300 Z" fill="var(--text-primary)" opacity="0.6"/>
+              </g>
+              
+              <!-- Floating Icons -->
+              <g id="icons">
+                <!-- Coin 1 -->
+                <g opacity="0.7">
+                  <circle cx="60" cy="150" r="20" fill="var(--bg-secondary)" stroke="var(--text-primary)" stroke-width="2"/>
+                  <text x="60" y="158" text-anchor="middle" font-size="20" fill="var(--text-primary)">₸</text>
+                </g>
+                
+                <!-- Coin 2 -->
+                <g opacity="0.7">
+                  <circle cx="440" cy="200" r="18" fill="var(--bg-secondary)" stroke="var(--text-primary)" stroke-width="2"/>
+                  <text x="440" y="207" text-anchor="middle" font-size="18" fill="var(--text-primary)">$</text>
+                </g>
+                
+                <!-- Document -->
+                <g opacity="0.7">
+                  <rect x="50" y="250" width="40" height="50" rx="4" fill="var(--bg-secondary)" stroke="var(--text-primary)" stroke-width="2"/>
+                  <line x1="58" y1="265" x2="82" y2="265" stroke="var(--text-primary)" stroke-width="1.5"/>
+                  <line x1="58" y1="275" x2="82" y2="275" stroke="var(--text-primary)" stroke-width="1.5"/>
+                  <line x1="58" y1="285" x2="75" y2="285" stroke="var(--text-primary)" stroke-width="1.5"/>
+                </g>
+                
+                <!-- Calculator -->
+                <g opacity="0.7">
+                  <rect x="420" y="100" width="45" height="60" rx="4" fill="var(--bg-secondary)" stroke="var(--text-primary)" stroke-width="2"/>
+                  <rect x="427" y="110" width="31" height="15" rx="2" fill="var(--text-primary)" opacity="0.3"/>
+                  <circle cx="435" cy="138" r="3" fill="var(--text-primary)" opacity="0.5"/>
+                  <circle cx="445" cy="138" r="3" fill="var(--text-primary)" opacity="0.5"/>
+                  <circle cx="455" cy="138" r="3" fill="var(--text-primary)" opacity="0.5"/>
+                  <circle cx="435" cy="148" r="3" fill="var(--text-primary)" opacity="0.5"/>
+                  <circle cx="445" cy="148" r="3" fill="var(--text-primary)" opacity="0.5"/>
+                  <circle cx="455" cy="148" r="3" fill="var(--text-primary)" opacity="0.5"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section>
+    <div class="container">
+      <div class="card" data-aos="fade-up">
+        <h2 class="card-title">Жоба туралы</h2>
+        <p class="card-text">
+          Бұл сайт студенттерге және қаржылық сауаттылығын арттырғысы келетін барлық адамдарға арналған. 
+          Мұнда сіз жеке қаржыңызды басқаруға арналған пайдалы мақалалар, кеңестер және құралдар таба аласыз.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Carousel -->
+  <section>
+    <div class="container">
+      <div id="featuresCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="fade-up">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="3"></button>
+        </div>
+        <div class="carousel-inner">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="carousel-card">
+              <div class="card text-center">
+                <div class="card-icon mx-auto">
+                  <i class="bi bi-journal-text"></i>
+                </div>
+                <h3 class="card-title">Мақалалар</h3>
+                <p class="card-text mb-3">
+                  Қарапайым тілмен жазылған қаржылық сауаттылық туралы мақалалар
+                </p>
+                <a href="makalalar.html" class="btn btn-primary">Оқу</a>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="carousel-card">
+              <div class="card text-center">
+                <div class="card-icon mx-auto">
+                  <i class="bi bi-book"></i>
+                </div>
+                <h3 class="card-title">Кітаптар</h3>
+                <p class="card-text mb-3">
+                  Қаржылық білімді тереңдету үшін таңдалған кітаптар
+                </p>
+                <a href="kitap.html" class="btn btn-primary">Көру</a>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="carousel-card">
+              <div class="card text-center">
+                <div class="card-icon mx-auto">
+                  <i class="bi bi-calculator"></i>
+                </div>
+                <h3 class="card-title">Калькулятор</h3>
+                <p class="card-text mb-3">
+                  Бюджетіңізді жоспарлау және есептеу құралдары
+                </p>
+                <a href="kalkulator.html" class="btn btn-primary">Есептеу</a>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 4 -->
+          <div class="carousel-item">
+            <div class="carousel-card">
+              <div class="card text-center">
+                <div class="card-icon mx-auto">
+                  <i class="bi bi-lightbulb"></i>
+                </div>
+                <h3 class="card-title">Кеңестер</h3>
+                <p class="card-text mb-3">
+                  Қаржылық шешімдер қабылдау үшін практикалық кеңестер
+                </p>
+                <a href="makalalar.html" class="btn btn-primary">Үйрену</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#featuresCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#featuresCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section>
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Біздің сайттан не таба аласыз?</h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card">
+            <div class="card-icon">
+              <i class="bi bi-file-text"></i>
+            </div>
+            <h3 class="card-title">Мақалалар</h3>
+            <p class="card-text">
+              Қарапайым тілмен жазылған оқиту материалдары
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card">
+            <div class="card-icon">
+              <i class="bi bi-tools"></i>
+            </div>
+            <h3 class="card-title">Құралдар</h3>
+            <p class="card-text">
+              Интерактивті калькуляторлар мен кеңестер
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card">
+            <div class="card-icon">
+              <i class="bi bi-bookmark"></i>
+            </div>
+            <h3 class="card-title">Кітаптар</h3>
+            <p class="card-text">
+              Таңдалған қаржылық кітаптар жинағы
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p class="mb-2">
+        <a href="author.html">Автор туралы</a>
+      </p>
+      <p class="text-secondary mb-0">
+        Байланыс: <a href="mailto:sovetbekrahman5@gmail.com">sovetbekrahman5@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // AOS
+    AOS.init({
+      duration: 600,
+      once: true,
+      offset: 50
+    });
+
+    // Theme Toggle
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    updateIcon(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const newTheme = current === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateIcon(newTheme);
+    });
+
+    function updateIcon(theme) {
+      themeIcon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+    }
+
+    // Scroll to Top
+    const scrollBtn = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollBtn.classList.add('show');
+      } else {
+        scrollBtn.classList.remove('show');
+      }
+    });
+
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
